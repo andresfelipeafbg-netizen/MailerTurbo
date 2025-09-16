@@ -1,0 +1,75 @@
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { FaWhatsapp } from "react-icons/fa";
+
+export default function LandingPage() {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-blue-100 to-indigo-100 text-gray-800 p-6">
+      {/* Header */}
+      <motion.h1
+        initial={{ opacity: 0, y: -30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="text-4xl md:text-5xl font-bold text-center mb-6 text-indigo-700"
+      >
+        Automatiza tu negocio con <span className="text-blue-600">MailerTurbo</span>
+      </motion.h1>
+
+      {/* Subtexto */}
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="text-lg md:text-xl text-center max-w-2xl mb-10"
+      >
+        Descubre cómo la <span className="font-semibold text-indigo-600">automatización</span>, los 
+        <span className="font-semibold text-indigo-600"> CRM</span> y el <span className="font-semibold text-indigo-600">email marketing</span> 
+        pueden ahorrarte tiempo, clientes y dinero.
+      </motion.p>
+
+      {/* Card */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6, delay: 0.4 }}
+      >
+        <Card className="max-w-lg shadow-lg rounded-2xl bg-white">
+          <CardContent className="p-8 flex flex-col items-center">
+            <h2 className="text-2xl font-semibold text-indigo-700 mb-4 text-center">
+              ¿Por qué automatizar?
+            </h2>
+            <ul className="list-disc text-gray-700 space-y-2 text-left pl-6 mb-6">
+              <li>Respondé a tus clientes incluso mientras dormís.</li>
+              <li>No pierdas más ventas por no contestar a tiempo.</li>
+              <li>Tené todo en un solo lugar: WhatsApp, correos y CRM.</li>
+              <li>Dedicate a crecer tu negocio, no a apagar incendios.</li>
+            </ul>
+
+            {/* WhatsApp Button */}
+            <a
+              href="https://api.whatsapp.com/send/?phone=18314007004&text=Hola%2C+quisiera+obtener+m%C3%A1s+informaci%C3%B3n+acerca+de+MailerTurbo&type=phone_number&app_absent=0"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button className="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full flex items-center gap-2 text-lg">
+                <FaWhatsapp size={22} />
+                Escríbenos por WhatsApp
+              </Button>
+            </a>
+          </CardContent>
+        </Card>
+      </motion.div>
+
+      {/* Footer */}
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.8 }}
+        className="mt-12 text-gray-500 text-sm"
+      >
+        © 2025 Wiblyx · MailerTurbo. Todos los derechos reservados.
+      </motion.p>
+    </div>
+  );
+}
